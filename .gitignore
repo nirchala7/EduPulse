@@ -1,0 +1,15 @@
+venv/
+cnn_env/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.vscode/
+.DS_Store
+
+# Exclude FER-2013 training and test images
+backend/ml/FER-2013/
+
+# Exclude training checkpoints
+backend/ml/saved_models/

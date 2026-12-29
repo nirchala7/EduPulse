@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports — EduPulse</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Consistent Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <a href="dashboard.html" class="brand-logo">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </span>
+          <span>
+            EduPulse
+            <span class="brand-sub">Engagement System</span>
+          </span>
+        </a>
+        <button id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="Close navigation">✕</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div>
+          <div class="nav-section-label">Menu</div>
+          <ul class="nav-list">
+            <li>
+              <a href="dashboard.html" class="nav-link" data-page="dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/>
+                  <rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>
+                </svg>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="classroom.html" class="nav-link" data-page="classroom">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/>
+                  <line x1="12" y1="17" x2="12" y2="21"/>
+                </svg>
+                <span>Classroom</span>
+                <span class="nav-badge">Live</span>
+              </a>
+            </li>
+            <li>
+              <a href="students.html" class="nav-link" data-page="students">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                </svg>
+                <span>Students</span>
+              </a>
+            </li>
+            <li>
+              <a href="analytics.html" class="nav-link" data-page="analytics">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/>
+                  <line x1="6" y1="20" x2="6" y2="14"/>
+                </svg>
+                <span>Analytics</span>
+              </a>
+            </li>
+            <li>
+              <a href="reports.html" class="nav-link" data-page="reports">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+                <span>Reports</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-term-card">
+          <div class="sidebar-term-title"><span>Fall Semester 2026</span></div>
+          <div class="sidebar-term-meta">Northbridge University</div>
+        </div>
+        <button id="logoutBtn" class="sidebar-logout" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open navigation">☰</button>
+          <div class="page-heading">
+            <h1 class="page-title">Reports</h1>
+            <p class="page-subtitle">Generate reports from MySQL data, preview, download CSV, or export PDF</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input id="globalSearchInput" type="search" placeholder="Search students..." aria-label="Search students" />
+          </div>
+
+          <span class="live-pill"><span class="live-dot"></span>Active</span>
+
+          <div class="user-chip">
+            <div id="topbarUserAvatar" class="avatar">EV</div>
+            <div class="user-meta">
+              <div id="topbarUserName" class="user-name">Faculty User</div>
+              <div id="topbarUserRole" class="user-role">Instructor</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- Simple Report Generation Form -->
+        <section class="card no-print">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Generate Report</h2>
+              <p class="card-subtitle">Create a new engagement report from current MySQL records</p>
+            </div>
+          </div>
+          <form id="reportBuilderForm" class="card-body">
+            <div class="kpi-grid">
+              <div class="form-field">
+                <label class="form-label" for="repTemplate">Report Type</label>
+                <select id="repTemplate" class="select">
+                  <option value="Executive Overview">Executive Overview</option>
+                  <option value="Student Retention">Student Retention</option>
+                  <option value="Classroom Monitoring">Classroom Monitoring</option>
+                  <option value="Departmental">Departmental</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="repCourse">Course</label>
+                <select id="repCourse" class="select">
+                  <option value="all">All Courses</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="repDateRange">Date Range</label>
+                <select id="repDateRange" class="select">
+                  <option value="Last 7 Days">Last 7 Days</option>
+                  <option value="Last 30 Days">Last 30 Days</option>
+                  <option value="Fall Semester 2026">Fall Semester 2026</option>
+                </select>
+              </div>
+              <div class="form-field" style="justify-content:flex-end;">
+                <button class="btn btn-primary" type="submit" style="width:100%;">Generate Report</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- Saved Reports Table -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Saved Reports</h2>
+              <p class="card-subtitle">Preview, download CSV, export PDF, or delete reports</p>
+            </div>
+            <div class="toolbar-group no-print">
+              <select id="repFilterCat" class="select" aria-label="Filter reports by category">
+                <option value="all">All Categories</option>
+                <option value="Executive Overview">Executive Overview</option>
+                <option value="Student Retention">Student Retention</option>
+                <option value="Classroom Monitoring">Classroom Monitoring</option>
+                <option value="Departmental">Departmental</option>
+              </select>
+              <button id="printReportsBtn" class="btn btn-secondary" type="button">Export PDF / Print</button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Report ID</th>
+                  <th>Report Title</th>
+                  <th>Type</th>
+                  <th>Course Scope</th>
+                  <th>Metric</th>
+                  <th class="no-print" style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="reportsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Report Preview Modal -->
+  <div id="reportPreviewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="previewRepTitle">
+    <div class="modal-dialog wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="previewRepTitle" class="card-title">Report Preview</h3>
+          <p id="previewRepMeta" class="card-subtitle">RPT-MYSQL-001</p>
+        </div>
+        <button id="closePreviewModal" class="btn btn-ghost btn-sm" type="button" aria-label="Close preview">✕</button>
+      </div>
+      <div id="previewRepBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="previewDownloadCsv" class="btn btn-secondary" type="button">Download CSV</button>
+        <button id="previewPrintBtn" class="btn btn-primary" type="button">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

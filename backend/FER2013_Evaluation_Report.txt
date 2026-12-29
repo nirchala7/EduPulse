@@ -1,0 +1,29 @@
+﻿EDUPULSE - FER-2013 CNN EVALUATION REPORT
+Date: 29 December 2026
+
+Model: edupulse_emotion_cnn.onnx
+Dataset: FER-2013 test dataset
+Total images evaluated: 7,178
+Correct predictions: 4,017
+Test accuracy: 55.96%
+
+Weighted precision: 0.56
+Weighted recall: 0.56
+Weighted F1-score: 0.55
+
+Class-wise F1 scores:
+Angry: 0.47
+Disgust: 0.07
+Fear: 0.32
+Happy: 0.79
+Neutral: 0.53
+Sad: 0.45
+Surprise: 0.70
+
+IMPORTANT LIMITATIONS:
+- Disgust classification is particularly weak.
+- Facial expressions do not prove attention, learning, or engagement.
+- Predictions must not be used for student grading or disciplinary decisions.
+- The test result is an independent estimate only if these test images were not used during training or model selection.
+
+Evaluation used direct CNN inference on grayscale 48x48 FER-2013 images.
